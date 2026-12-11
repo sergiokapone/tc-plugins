@@ -138,8 +138,7 @@ const T = {
   how_h:"Установка",
   how_t:"<ol><li>Скачайте zip плагина из последнего релиза.</li><li>Откройте zip в Total Commander (Enter): TC предложит установить плагин, в архиве есть <code>pluginst.inf</code>.</li><li>Плагины <b>WFX</b> (файловая система) появляются в <i>Сетевом окружении</i>; <b>WLX</b> (Lister) работают по F3 / Ctrl+Q; <b>WDX</b> добавляют колонки.</li><li>Настройки — в файле <code>.ini</code> рядом с плагином; у большинства плагинов есть и окно настроек. Основная цель — 64-разрядный Total Commander, у большинства плагинов есть и 32-разрядная сборка.</li></ol>"}
 };
-let lang = (new URLSearchParams(location.search).get("lang")) || localStorage.getItem("lang") ||
-           ((navigator.language||"").toLowerCase().match(/^(ru|uk)/) ? "ru" : "en");
+let lang = (new URLSearchParams(location.search).get("lang")) || localStorage.getItem("lang") || "en";
 if (!T[lang]) lang = "en";
 
 const live = {};   // repo -> {tag, url}
