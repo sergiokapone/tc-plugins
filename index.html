@@ -7,7 +7,9 @@
 <meta name="description" content="Free plugins for Total Commander: GitRepos, RegistryExtreme, PCInfo, EventLogExtreme, AdbFS, GrepFS, ClaudeSessions, TableView, DjVuView, DiskInfo, RouterFS.">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--fg:#1c2330;--mut:#5b6573;--acc:#2563eb;--acc2:#1d4ed8;--bd:#e2e6ec;--heart:#e0457b}
-@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--fg:#e6e9ef;--mut:#99a3b3;--acc:#5b9bff;--acc2:#82b3ff;--bd:#2a3240}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161d;--card:#1b212b;--fg:#e6e9ef;--mut:#99a3b3;--acc:#5b9bff;--acc2:#82b3ff;--bd:#2a3240}}
+:root[data-theme=dark]{--bg:#12161d;--card:#1b212b;--fg:#e6e9ef;--mut:#99a3b3;--acc:#5b9bff;--acc2:#82b3ff;--bd:#2a3240}
+.theme{border:1px solid var(--bd);background:transparent;color:var(--fg);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:15px}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
 a{color:var(--acc)}
@@ -49,6 +51,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 <header><div class="wrap">
   <b>TC plugins</b>
   <a class="btn heart" href="https://send.monobank.ua/jar/7EiyaxfeWZ" target="_blank" rel="noopener">♥ <span data-i="support_btn">Support</span></a>
+  <button class="theme" id="theme" title="Theme">◐</button>
   <div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
 </div></header>
 
@@ -164,6 +167,13 @@ function render(){
   }
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem("lang",lang);render();});
+const root=document.documentElement;
+const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+const saved=localStorage.getItem("theme"); if(saved) root.dataset.theme=saved;
+const tb=document.getElementById("theme");
+const icon=()=>tb.textContent=dark()?"☀":"☾";
+tb.onclick=()=>{const n=dark()?"light":"dark";root.dataset.theme=n;localStorage.setItem("theme",n);icon();};
+icon();
 render();
 
 // actual release info from GitHub (cached 1 hour; falls back to static links)
