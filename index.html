@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total Commander plugins by sergiokapone</title>
+<meta name="description" content="Free plugins for Total Commander: GitRepos, RegistryExtreme, PCInfo, EventLogExtreme, AdbFS, GrepFS, ClaudeSessions, TableView, DjVuView, DiskInfo, RouterFS.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1c2330;--mut:#5b6573;--acc:#2563eb;--acc2:#1d4ed8;--bd:#e2e6ec;--heart:#e0457b}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--card:#1b212b;--fg:#e6e9ef;--mut:#99a3b3;--acc:#5b9bff;--acc2:#82b3ff;--bd:#2a3240}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;gap:14px;height:56px}
+header b{font-size:18px;flex:1}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn.heart{background:var(--heart);border-color:var(--heart)}
+.btn.heart:hover{filter:brightness(1.1)}
+.lang{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--fg);padding:6px 11px;cursor:pointer;font-weight:600}
+.lang button.on{background:var(--acc);color:#fff}
+.hero{padding:44px 0 20px}
+.hero h1{font-size:34px;margin:0 0 8px}
+.hero p{color:var(--mut);max-width:760px;margin:0}
+.support{margin:24px 0;padding:18px 20px;border:2px solid var(--heart);border-radius:12px;background:var(--card);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.support .t{flex:1;min-width:240px}
+.support b{display:block;font-size:18px;margin-bottom:2px}
+.support span{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin:18px 0 30px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.shot{height:170px;background:#0e1219 center top/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-size:54px;font-weight:700}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.ver{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+.card p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+h2{margin:30px 0 4px;font-size:22px}
+.how{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 20px 16px;margin-bottom:30px}
+footer{border-top:1px solid var(--bd);padding:22px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <b>TC plugins</b>
+  <a class="btn heart" href="https://send.monobank.ua/jar/7EiyaxfeWZ" target="_blank" rel="noopener">♥ <span data-i="support_btn">Support</span></a>
+  <div class="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i="h1">Plugins for Total Commander</h1>
+    <p data-i="lead">Free plugins for Total Commander written by one author: git, registry, hardware, event log, Android phone, search in files, viewers. Light and dark theme, English / Ukrainian / Russian interface, no installers. Each card links to the latest release on GitHub.</p>
+  </section>
+
+  <section class="support">
+    <div class="t"><b data-i="sup_h">♥ Support the work</b><span data-i="sup_t">All plugins are free. If they save you time, you can support further development with a donation.</span></div>
+    <a class="btn heart" href="https://send.monobank.ua/jar/7EiyaxfeWZ" target="_blank" rel="noopener" data-i="sup_btn2">Donate</a>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <h2 data-i="how_h">Installation</h2>
+  <div class="how" data-i="how_t" data-html="1"></div>
+
+  <section class="support">
+    <div class="t"><b data-i="sup_h2">♥ Like it? Say thanks</b><span data-i="sup_t2">A donation keeps the plugins updated and new ones coming.</span></div>
+    <a class="btn heart" href="https://send.monobank.ua/jar/7EiyaxfeWZ" target="_blank" rel="noopener" data-i="sup_btn2">Donate</a>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© sergiokapone</span>
+  <a href="https://github.com/sergiokapone?tab=repositories&q=tc-" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://www.ghisler.com/" target="_blank" rel="noopener">Total Commander</a>
+  <a href="https://send.monobank.ua/jar/7EiyaxfeWZ" target="_blank" rel="noopener" data-i="support_btn">Support</a>
+</div></footer>
+
+<script>
+const OWNER = "sergiokapone";
+// repo, name, type, fallback version, screenshot (or null), en, ru
+const P = [
+ ["tc-gitrepos","GitRepos","WFX · WLX","4.4.1","gitrepos",
+  "All your git repositories as one folder: state at a glance, branches, tags, GitHub releases, commits, changes, stashes, pull requests and issues. A window to commit, pull and push without leaving TC; a coloured patch viewer.",
+  "Все ваши git-репозитории одной папкой: состояние с первого взгляда, ветки, теги, релизы GitHub, коммиты, изменения, stash, pull request и issues. Окно commit / pull / push прямо в TC и цветной просмотр патчей."],
+ ["tc-registryextreme","RegistryExtreme","WFX","1.4.1","registryextreme",
+  "The Windows registry as a folder: keys are folders, values are files. Editing, search, snapshots with compare and rollback, safe cleanup, autoruns, permissions, tweaks, offline hives and remote registry. Everything you delete is saved as .reg first.",
+  "Реестр Windows как папка: ключи — папки, значения — файлы. Правка, поиск, снимки со сравнением и откатом, безопасная очистка, автозапуск, права, твики, чужие кусты и удалённый реестр. Всё удаляемое сначала сохраняется в .reg."],
+ ["tc-pcinfo","PCInfo","WFX","1.8.3","pcinfo",
+  "The hardware of your computer as a small HWiNFO: CPU, memory modules, video, monitors, disks with NVMe/SMART health, network, battery. Check-up, diagnostics for a used PC, drivers backup, sensors and history. No driver and no admin rights needed.",
+  "Железо компьютера как маленький HWiNFO: процессор, модули памяти, видео, мониторы, диски со здоровьем NVMe/SMART, сеть, батарея. Check-up, диагностика б/у ПК, резервная копия драйверов, датчики и история. Без драйвера и прав администратора."],
+ ["tc-eventlogextreme","EventLogExtreme","WFX","1.0.1","eventlogextreme",
+  "The Windows Event Log as a tree like Event Viewer's, events as files. Problems, event-log health, sleep and boot timeline, search over all logs, log management with .evtx backups.",
+  "Журнал событий Windows деревом как в Event Viewer, события — файлами. Проблемы, состояние журналов, хронология сна и загрузки, поиск по всем журналам, управление журналами с резервными копиями .evtx."],
+ ["tc-adbfs","AdbFS","WFX","1.5",null,
+  "An Android phone in Total Commander over ADB (USB or wireless): storage and SD card, apps as APK (install / extract / uninstall), live screenshot, screen recording, logcat, device info, QR connect.",
+  "Android-телефон в Total Commander через ADB (USB или по Wi-Fi): память и SD-карта, приложения как APK (установка / извлечение / удаление), живой скриншот, запись экрана, logcat, информация об устройстве, подключение по QR."],
+ ["tc-grepfs","GrepFS","WFX","1.5","grepfs",
+  "Search in file contents with ripgrep (included). Found files are rows in a panel with matches, line and fragment; Enter opens your editor at the line. Also PDF and DOCX.",
+  "Поиск по содержимому файлов через ripgrep (в комплекте). Найденные файлы — строки в панели с числом совпадений, строкой и фрагментом; Enter открывает редактор на нужной строке. Работает и для PDF, DOCX."],
+ ["tc-claudesessions","ClaudeSessions","WFX · WLX · WDX","1.10.1","claudesessions",
+  "Browse, view and resume Claude Code sessions: projects as folders, sessions as files, a terminal-style viewer, search through all sessions, columns for title, model and messages.",
+  "Просмотр и возобновление сессий Claude Code: проекты — папки, сессии — файлы, просмотрщик в стиле терминала, поиск по всем сессиям, колонки заголовка, модели и числа сообщений."],
+ ["tc-tableview","TableView","WLX","1.0","tableview",
+  "F3 on a .csv / .tsv shows a real table: frozen header, sort, filter, formulas, cell editing, delimiter and header auto-detection, light and dark theme.",
+  "F3 на .csv / .tsv показывает настоящую таблицу: закреплённый заголовок, сортировка, фильтр, формулы, правка ячеек, автоопределение разделителя и заголовка, светлая и тёмная тема."],
+ ["tc-djvuview","DjVuView","WLX","1.2.1",null,
+  "A lightweight DjVu viewer for Lister: continuous scrolling, contents and bookmarks, text search, copying text and areas, PNG export, rotation. Open source (GPL).",
+  "Лёгкий просмотрщик DjVu для Lister: непрерывная прокрутка, оглавление и закладки, поиск текста, копирование текста и областей, экспорт в PNG, поворот. Открытый код (GPL)."],
+ ["tc-diskinfo","DiskInfo","WLX","1.9.3","diskinfo",
+  "Disk, volume and device information plus a folder size analyzer with an interactive treemap, file types and ages, duplicates and reports. A replacement for DirSizeCalc Charts and VisualDirSize.",
+  "Информация о дисках, томах и устройствах и анализ размера папок с интерактивной картой-treemap, типами и возрастом файлов, дубликатами и отчётами. Замена DirSizeCalc Charts и VisualDirSize."],
+ ["tc-routerfs","RouterFS","WFX","0.1",null,
+  "A Xiaomi / Redmi router with stock firmware as folders: connected devices (block, rename), Wi-Fi networks, QR code, network info, reboot. Early version.",
+  "Роутер Xiaomi / Redmi на стоковой прошивке как папки: подключённые устройства (блокировка, имена), сети Wi-Fi, QR-код, сетевая информация, перезагрузка. Ранняя версия."]
+];
+const T = {
+ en:{h1:"Plugins for Total Commander",
+  lead:"Free plugins for Total Commander written by one author: git, registry, hardware, event log, Android phone, search in files, viewers. Light and dark theme, English / Ukrainian / Russian interface, no installers. Each card links to the latest release on GitHub.",
+  support_btn:"Support",sup_h:"♥ Support the work",sup_t:"All plugins are free. If they save you time, you can support further development with a donation.",sup_btn2:"Donate",
+  sup_h2:"♥ Like it? Say thanks",sup_t2:"A donation keeps the plugins updated and new ones coming.",
+  dl:"Download",rel:"Release page",src:"GitHub",latest:"latest",
+  how_h:"Installation",
+  how_t:"<ol><li>Download the plugin zip from its latest release.</li><li>Open the zip in Total Commander (Enter on it): TC offers to install the plugin, it contains <code>pluginst.inf</code>.</li><li><b>WFX</b> plugins (file system) appear in <i>Network Neighborhood</i>; <b>WLX</b> (Lister) work on F3 / Ctrl+Q; <b>WDX</b> add columns.</li><li>Settings live in an <code>.ini</code> file next to the plugin; most plugins also have a settings window. Total Commander 64-bit is the main target, most plugins have 32-bit builds too.</li></ol>"},
+ ru:{h1:"Плагины для Total Commander",
+  lead:"Бесплатные плагины для Total Commander одного автора: git, реестр, железо, журнал событий, Android-телефон, поиск по файлам, просмотрщики. Светлая и тёмная тема, интерфейс на английском / украинском / русском, без установщиков. Каждая карточка ведёт на последний релиз на GitHub.",
+  support_btn:"Поддержать",sup_h:"♥ Поддержите работу",sup_t:"Все плагины бесплатны. Если они экономят вам время, можно поддержать дальнейшую разработку донатом.",sup_btn2:"Поддержать",
+  sup_h2:"♥ Понравилось? Скажите спасибо",sup_t2:"Донат помогает обновлять плагины и делать новые.",
+  dl:"Скачать",rel:"Страница релиза",src:"GitHub",latest:"последний",
+  how_h:"Установка",
+  how_t:"<ol><li>Скачайте zip плагина из последнего релиза.</li><li>Откройте zip в Total Commander (Enter): TC предложит установить плагин, в архиве есть <code>pluginst.inf</code>.</li><li>Плагины <b>WFX</b> (файловая система) появляются в <i>Сетевом окружении</i>; <b>WLX</b> (Lister) работают по F3 / Ctrl+Q; <b>WDX</b> добавляют колонки.</li><li>Настройки — в файле <code>.ini</code> рядом с плагином; у большинства плагинов есть и окно настроек. Основная цель — 64-разрядный Total Commander, у большинства плагинов есть и 32-разрядная сборка.</li></ol>"}
+};
+let lang = (new URLSearchParams(location.search).get("lang")) || localStorage.getItem("lang") ||
+           ((navigator.language||"").toLowerCase().match(/^(ru|uk)/) ? "ru" : "en");
+if (!T[lang]) lang = "en";
+
+const live = {};   // repo -> {tag, url}
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(e=>{
+    const v=t[e.dataset.i]; if(v==null) return;
+    if(e.dataset.html) e.innerHTML=v; else e.textContent=v;
+  });
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  const g=document.getElementById("grid"); g.innerHTML="";
+  for(const [repo,name,type,ver,shot,en,ru] of P){
+    const l=live[repo]||{}, v=l.tag||("v"+ver);
+    const base=`https://github.com/${OWNER}/${repo}`;
+    const c=document.createElement("div"); c.className="card";
+    const sh = shot ? `style="background-image:url(assets/${shot}.png)"` : "";
+    c.innerHTML=`<div class="shot" ${sh}>${shot?"":name[0]}</div><div class="body">
+      <h3>${name}<span class="tag">${type}</span><span class="ver">${l.tag?l.tag.replace(/^[a-z]+-/i,""):("v"+ver)}</span></h3>
+      <p>${lang==="ru"?ru:en}</p>
+      <div class="acts"><a class="btn" href="${l.dl||base+"/releases/latest"}">⬇ ${t.dl}</a>
+      <a class="btn ghost" href="${base}/releases/latest">${t.rel}</a>
+      <a class="btn ghost" href="${base}">${t.src}</a></div></div>`;
+    g.appendChild(c);
+  }
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;localStorage.setItem("lang",lang);render();});
+render();
+
+// actual release info from GitHub (cached 1 hour; falls back to static links)
+(async()=>{
+  let cache={}; try{cache=JSON.parse(localStorage.getItem("rel")||"{}")}catch(e){}
+  const fresh = cache.t && Date.now()-cache.t<3600e3 && cache.d;
+  if(fresh){Object.assign(live,cache.d);render();return;}
+  const d={};
+  await Promise.all(P.map(async([repo])=>{
+    try{
+      const r=await fetch(`https://api.github.com/repos/${OWNER}/${repo}/releases/latest`);
+      if(!r.ok) return; const j=await r.json();
+      const a=(j.assets||[]).find(x=>/\.zip$/i.test(x.name)&&!/-(WDX|WFX|WLX|Lister)-/i.test(x.name));
+      d[repo]={tag:j.tag_name,dl:a?a.browser_download_url:null};
+    }catch(e){}
+  }));
+  if(Object.keys(d).length){Object.assign(live,d);localStorage.setItem("rel",JSON.stringify({t:Date.now(),d}));render();}
+})();
+</script>
+</body>
+</html>
