@@ -176,10 +176,10 @@ tb.onclick=()=>{const n=dark()?"light":"dark";root.dataset.theme=n;localStorage.
 icon();
 render();
 
-// actual release info from GitHub (cached 1 hour; falls back to static links)
+// actual release info from GitHub (cached 10 min; falls back to static links)
 (async()=>{
-  let cache={}; try{cache=JSON.parse(localStorage.getItem("rel")||"{}")}catch(e){}
-  const fresh = cache.t && Date.now()-cache.t<3600e3 && cache.d;
+  let cache={}; try{cache=JSON.parse(localStorage.getItem("rel2")||"{}")}catch(e){}
+  const fresh = cache.t && Date.now()-cache.t<600e3 && cache.d;
   if(fresh){Object.assign(live,cache.d);render();return;}
   const d={};
   await Promise.all(P.map(async([repo])=>{
@@ -190,7 +190,7 @@ render();
       d[repo]={tag:j.tag_name,dl:a?a.browser_download_url:null};
     }catch(e){}
   }));
-  if(Object.keys(d).length){Object.assign(live,d);localStorage.setItem("rel",JSON.stringify({t:Date.now(),d}));render();}
+  if(Object.keys(d).length){Object.assign(live,d);localStorage.setItem("rel2",JSON.stringify({t:Date.now(),d}));render();}
 })();
 </script>
 </body>
